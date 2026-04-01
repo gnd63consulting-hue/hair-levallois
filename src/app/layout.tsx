@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Syne, Inter } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
+});
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
   title: "Hair Levallois | Salon de Coiffure Premium",
-  description: "Hair Levallois - Votre salon de coiffure premium à Levallois-Perret. Coupe, couleur, styling et soins professionnels.",
+  description: "Hair Levallois - Votre salon de coiffure premium à Levallois-Perret. Coupe, couleur, soins et bridal.",
 };
 
 export default function RootLayout({
@@ -26,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body className={`${syne.variable} ${inter.variable}`}>
+      <body className={`${inter.variable} ${instrumentSerif.variable} font-sans`}>
         {children}
       </body>
     </html>

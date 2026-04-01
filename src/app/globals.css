@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-gold: #D4AF37;
-  --color-gold-light: #E8C860;
-  --color-gold-dark: #B8962F;
-  --color-dark: #0a0a0a;
-  --color-dark-surface: #141414;
-  --font-syne: "Syne", sans-serif;
-  --font-inter: "Inter", sans-serif;
+  --color-amber-400: #D4AF37;
+  --color-amber-300: #E8C860;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Instrument Serif", serif;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
 
 * {
   margin: 0;
@@ -21,81 +20,29 @@ html {
 }
 
 body {
-  font-family: var(--font-inter);
-  background-color: var(--color-dark);
+  font-family: var(--font-sans);
+  background-color: #000;
   color: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Glassmorphism */
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Text gradient gold */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #D4AF37 0%, #E8C860 50%, #D4AF37 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Button gold */
-.btn-gold {
-  background: linear-gradient(135deg, #D4AF37 0%, #B8962F 100%);
-  color: #0a0a0a;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.btn-gold:hover {
-  background: linear-gradient(135deg, #E8C860 0%, #D4AF37 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
-}
-
-/* Scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #000;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #D4AF37;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
-/* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.text-shimmer {
-  background: linear-gradient(90deg, #D4AF37 0%, #fff 50%, #D4AF37 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 3s linear infinite;
+/* Selection */
+::selection {
+  background: #D4AF37;
+  color: #000;
 }
